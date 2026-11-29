@@ -1,0 +1,22 @@
+services:
+  playos:
+    build: .
+    image: playos:1.0.0
+    container_name: playos
+    ports:
+      - "8008:8008"
+    environment:
+      - PLAYOS_DB_PATH=/data/playos.db
+      - PLAYOS_SANDBOX_ROOT=/data/sandboxes
+      - PLAYOS_HOST=0.0.0.0
+      - PLAYOS_PORT=8008
+    volumes:
+      - playos-data:/data
+    # NOTE: this compose file is provided for the intended Docker-based
+    # deployment shape and is NOT run on this VM (Docker is unavailable
+    # here). The Genesis build runs on the local restricted sandbox
+    # runtime instead. See SANDBOX_SECURITY.md.
+    restart: "no"
+
+volumes:
+  playos-data:
